@@ -24,8 +24,15 @@ try {
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}: no horizontal overflow`);
     const heroButton = await page.locator('.hero-actions .primary').boundingBox();
     check(heroButton.y + heroButton.height <= height, `${width}: main action above fold`);
-    check(await page.locator('.hero-actions .primary').getAttribute('href') === 'https://github.com/ohnobug/youtmd_tool/releases', `${width}: real release state link`);
-    check(await page.locator('.release-note').innerText().then(text => text.includes('尚未发布')), `${width}: dev release status explicit`);
+    check(await page.locator('.hero-actions .primary').getAttribute('href') === 'https://youtmd.com/downloads/youtmd-tool-1.0.0-windows-x64.zip', `${width}: real default package download`);
+    check(await page.locator('.release-note').innerText().then(text => text.includes('v1.0.0') && text.includes('Windows 10 / 11 x64')), `${width}: version and supported system explicit`);
+    check(await page.locator('.package-download').count() === 2, `${width}: exactly two Windows download variants`);
+    check(await page.locator('[data-package="ocr"]').getAttribute('href') === 'https://youtmd.com/downloads/youtmd-tool-1.0.0-windows-x64-ocr.zip', `${width}: full OCR package URL`);
+    check(await page.locator('.download-section').innerText().then(text => text.includes('Python') && text.includes('Media Feature Pack')), `${width}: truthful OCR runtime and Windows N requirements`);
+    check(await page.locator('.download-support a').getAttribute('href') === 'https://youtmd.com/downloads/SHA256SUMS.txt', `${width}: official SHA256 checksum URL`);
+    await page.locator('#downloads').screenshot({ path: resolve(output, `downloads-${width}.png`) });
+    check(await page.locator('.download-section').evaluate(element => { const r = element.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && element.scrollWidth <= element.clientWidth; }), `${width}: package cards fit without horizontal overflow`);
+    await page.evaluate(() => scrollTo(0,0));
     check(await page.evaluate(() => [...document.images].filter(image => { const r = image.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0; }).every(image => image.complete && image.naturalWidth > 0)), `${width}: images in viewport loaded`);
     await page.screenshot({ path: resolve(output, `hero-${width}.png`) });
     if (width < 640) {
@@ -82,7 +89,7 @@ try {
   const noJS = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await noJS.newPage(); await page.goto(base);
   check(await page.locator('h1').isVisible(), 'No JS: main content available');
-  check(await page.locator('.hero-actions .primary').isVisible(), 'No JS: real release link available');
+  check(await page.locator('.hero-actions .primary').isVisible(), 'No JS: Windows package download available');
   check(await page.locator('noscript').isVisible(), 'No JS: gallery alternative provided');
   await noJS.close();
   await writeFile(resolve(output, 'qa.json'), JSON.stringify({ checks: count, browser: await browser.version(), reports }, null, 2));

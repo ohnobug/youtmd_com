@@ -7,9 +7,21 @@
 
 中文静态产品官网，介绍原生 Windows 便携桌面工具：截屏与贴图、MP4 录屏、桌面直播、局域网 IM 文件共享、桌面时钟与鼠标样式。
 
-当前软件新版仅在 `dev` 分支测试，尚无新版 Release。页面中的“查看发布状态”指向真实的新软件仓库 Releases 页，不提供不存在的安装包，也不把旧仓库版本当作新版下载。Mac 基础源码与当前 Windows 功能不同，页面已明确说明。
+当前软件下载版本为 **1.0.0**，面向 Windows 10 / 11 x64。官网提供轻量版和 OCR 完整版两款便携 ZIP，直接从官网服务器下载，不依赖 GitHub Release；源码开发仍在 `dev` 分支。Mac 基础源码与当前 Windows 功能不同，页面已明确说明。
 
-**本轮仅提交静态源码至 `dev`，没有部署、修改 DNS 或创建 GitHub Release。** `canonical`、Open Graph 和 sitemap 中的域名仅是目标地址声明，不代表已部署。
+用户已授权 Docker 部署至 `youtmd.com` 与 `youtmd.cn`。此仓库负责静态网站和下载入口，服务器部署、镜像、证书与上线验收由部署任务维护；本仓库不会在 push 时自动发布。具体公网状态以部署任务的实际验证记录为准，不把本地浏览器测试视作部署成功。
+
+## 软件下载
+
+| 文件 | 用途 | 官方地址 |
+| --- | --- | --- |
+| `youtmd-tool-1.0.0-windows-x64.zip` | 默认轻量版，含直播组件与 native QR，OCR 可在设置中按需安装 | <https://youtmd.com/downloads/youtmd-tool-1.0.0-windows-x64.zip> |
+| `youtmd-tool-1.0.0-windows-x64-ocr.zip` | OCR 完整版，另含离线 Python 推理环境与 PP-OCR 模型，无需首次下载 | <https://youtmd.com/downloads/youtmd-tool-1.0.0-windows-x64-ocr.zip> |
+| `SHA256SUMS.txt` | 两款包的 SHA-256 校验值 | <https://youtmd.com/downloads/SHA256SUMS.txt> |
+
+下载卡显示的大小和校验值应来自本次实际打包输出。ZIP 作为服务器独立的只读下载文件维护，不将大体积安装包提交至官网 Git。上传并核对实际文件后，才进行公网下载验收。不会通过前端脚本合成下载或跳到旧软件仓库。
+
+Windows N 版可能需安装 Media Feature Pack 才能录屏。当前录屏与直播只包含画面；两种便携包完整解压后运行，保留 `data` 与媒体目录。
 
 ## 本地预览
 
@@ -58,15 +70,22 @@ tools/                       本地预览、检查与分享图生成
 tests/browser.mjs            Edge 交互和响应式检查
 ```
 
-没有外部字体、CDN、分析脚本、框架或 WebView。六个界面页签切换真实截图；点击图片开启原生 HTML dialog，支持 Esc 关闭、左右键切图和焦点返回。手机菜单支持展开、链接后收起和 Esc 返回。FAQ 使用原生 details，关闭 JavaScript 后正文、导航和真实源码／发布入口仍可用。
+没有外部字体、CDN、分析脚本、框架或 WebView。六个界面页签切换真实截图；点击图片开启原生 HTML dialog，支持 Esc 关闭、左右键切图和焦点返回。手机菜单支持展开、链接后收起和 Esc 返回。FAQ 使用原生 details，关闭 JavaScript 后正文、导航、源码和直接下载入口仍可用。
 
 修改社交预览 SVG 后，可执行 `node tools/render-social.mjs` 重新生成 PNG。素材来源和许可边界见 [ASSETS.md](ASSETS.md)。截图更新时保留原始内容，不通过修图替换软件品牌。
 
-## 静态部署准备
+## Docker 静态部署交接
 
-若后续明确要求部署，可将 `dist/` 原样上传至已有静态服务器，并将站点文档根目录指向此目录。没有 SPA 路由回退或后端接口要求；不存在的文件应返回 404。服务器应正确发送 HTML/CSS/JS/SVG/PNG MIME 类型，并通过 HTTPS 提供目标域名。
+网站文档根目录为 `dist/`，没有构建步骤、SPA 路由回退或后端接口要求。Docker / Caddy 配置由服务器部署任务统一维护，此仓库不另写一套 Compose 或 Caddyfile。开发预览端口 18847 仅供本机检查，不用作公网服务。
 
-本仓库没有自动发布工作流、Sites 注册信息、域名绑定、证书或 DNS 配置。开发预览端口不是官网公网服务。上线前需另行确认托管位置、HTTPS、已有线上版本和回退目标，再按用户授权部署。
+- 主域名为 `https://youtmd.com`，canonical、Open Graph 与 sitemap 均使用 `.com`。
+- `youtmd.cn` 应通过 HTTPS 重定向到 `https://youtmd.com{uri}`，保留路径和查询参数；`.cn/downloads/...` 仍能得到对应文件。
+- 将两款真实 ZIP 与 `SHA256SUMS.txt` 放在服务器只读 `/downloads/` 映射中；不要把 ZIP 请求重写成 HTML。不存在的文件应返回 404。
+- 站点应正确发送 HTML/CSS/JS/SVG/PNG/ZIP/TXT 类型，校验文件采用标准的 `sha256  filename` 格式。
+- 先记录当前线上镜像、版本与挂载路径，再部署新静态版本；已有其他容器和端口不属于此官网的修改范围。
+- 上线验收由部署任务检查两域 HTTPS、路径重定向、两包 HTTP 下载及远端 SHA-256；本地网页检查不伪称已验证远端文件。
+
+本仓库没有自动发布工作流、第三方 CDN、Sites 注册信息或服务器凭据。不要把任何口令、私钥或临时访问令牌写进文档和 Git。官网文件回退与软件下载文件分别保留版本，避免回退页面时误删已发布的下载文件。
 
 ## Git 检查点与回退
 
@@ -76,6 +95,8 @@ tests/browser.mjs            Edge 交互和响应式检查
 - 基线标签：`checkpoint-2026-12-04-before-official-site`
 
 视觉精修前另保留已验证的首版提交 `68eaadbdccd2addb7d174d0542cb031366ecd06b`，并已推送标签 `checkpoint-2026-12-04-before-official-site-polish`。该绿色中间设计已被新的蓝紫 Studio 方向覆盖；新视觉层保存在 `studio.css`，不增加框架或第三方运行请求。切换风格前已推送 `checkpoint-2026-12-04-before-blue-studio`，对应提交 `b1b4c00cb04bcfb49bc898979d1e0033e4047919`。
+
+1.0.0 下载与部署前基线为 `9efc33f422207efc0148debfc675820fda8ba731`，已推送标签 `checkpoint-2026-12-04-before-1.0.0-download-deploy`。
 
 官网实现保持独立提交，精确实现提交和 `git revert --no-edit <完整提交号>` 命令随交付报告给出。回退代码时保留 Git 历史；不使用 `reset --hard`，不涉及软件数据、截图目录、聊天或其他仓库。
 

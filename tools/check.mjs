@@ -11,6 +11,10 @@ check(html.includes('href="https://youtmd.com/"'), 'Canonical URL');
 check(!/OffWorkCountdown|妮挺萌嗒|办工具王/.test(html), 'Current brand and source repository');
 check(!/<script[^>]+src="https?:/.test(html) && !/<link[^>]+rel="stylesheet"[^>]+href="https?:/.test(html), 'No external script, font or stylesheet');
 check(!html.includes('releases/latest/download'), 'No fabricated download');
+check(!/尚未发布|查看发布状态|dev 测试|处于 dev/.test(html), 'Superseded development-only marketing removed');
+check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.0.0-windows-x64.zip'), 'Versioned lightweight package link');
+check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.0.0-windows-x64-ocr.zip'), 'Versioned OCR package link');
+check(html.includes('https://youtmd.com/downloads/SHA256SUMS.txt'), 'Public checksum file link');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 check(new Set(ids).size === ids.length, 'Unique element IDs');
 for (const match of html.matchAll(/\b(?:href|src)="(\.[^"]+)"/g)) {
