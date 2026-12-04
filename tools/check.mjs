@@ -1,0 +1,24 @@
+import { readFile, stat } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
+const root = resolve(import.meta.dirname, '../dist');
+const html = await readFile(resolve(root, 'index.html'), 'utf8');
+let checks = 0;
+const check = (value, message) => { assert.ok(value, message); checks++; };
+check(html.includes('<html lang="zh-CN">'), 'Chinese language declared');
+check((html.match(/<h1(?:\s|>)/g) || []).length === 1, 'One primary heading');
+check(html.includes('href="https://youtmd.com/"'), 'Canonical URL');
+check(!/OffWorkCountdown|妮挺萌嗒|办工具王/.test(html), 'Current brand and source repository');
+check(!/<script[^>]+src="https?:/.test(html) && !/<link[^>]+rel="stylesheet"[^>]+href="https?:/.test(html), 'No external script, font or stylesheet');
+check(!html.includes('releases/latest/download'), 'No fabricated download');
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+check(new Set(ids).size === ids.length, 'Unique element IDs');
+for (const match of html.matchAll(/\b(?:href|src)="(\.[^"]+)"/g)) {
+  check((await stat(resolve(root, match[1]))).isFile(), `Local asset exists: ${match[1]}`);
+}
+for (const match of html.matchAll(/\bhref="#([^"]+)"/g)) check(ids.includes(match[1]), `Internal anchor: ${match[1]}`);
+for (const match of html.matchAll(/<img\b[^>]*>/g)) check(/\balt="[^"]*"/.test(match[0]), 'Image alternative text');
+for (const match of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) check(/rel="noopener noreferrer"/.test(match[0]), 'External tab isolation');
+check((html.match(/role="tab"/g) || []).length === 6, 'Six real interface tabs');
+check((html.match(/role="tabpanel"/g) || []).length === 6, 'Six corresponding panels');
+console.log(`PASS ${checks} static integrity checks`);
