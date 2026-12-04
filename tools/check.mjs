@@ -15,6 +15,16 @@ check(!/尚未发布|查看发布状态|dev 测试|处于 dev/.test(html), 'Supe
 check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.0.0-windows-x64.zip'), 'Versioned lightweight package link');
 check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.0.0-windows-x64-ocr.zip'), 'Versioned OCR package link');
 check(html.includes('https://youtmd.com/downloads/SHA256SUMS.txt'), 'Public checksum file link');
+const release = JSON.parse(await readFile(resolve(root, 'release.json'), 'utf8'));
+check(release.product === '妮挺萌哒' && release.version === '1.0.0', 'Published product and version');
+check(release.source.branch === 'dev' && /^[a-f0-9]{40}$/.test(release.source.commit), 'Auditable software source commit on dev');
+check(release.packages.length === 2 && release.defaultDownload === release.packages[0].url, 'Exactly two packages and lightweight default');
+for (const pkg of release.packages) {
+  check(Number.isSafeInteger(pkg.bytes) && pkg.bytes > 1000000, `Real package byte size: ${pkg.variant}`);
+  check(/^[a-f0-9]{64}$/.test(pkg.sha256), `Valid package SHA-256: ${pkg.variant}`);
+  check(pkg.url === `https://youtmd.com/downloads/${pkg.filename}` && html.includes(pkg.url), `Manifest and page URL agree: ${pkg.variant}`);
+  check(html.includes(`<code>${pkg.sha256}</code>`) && html.includes(`${pkg.bytes.toLocaleString('en-US')} 字节`), `Visible exact checksum and byte size: ${pkg.variant}`);
+}
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 check(new Set(ids).size === ids.length, 'Unique element IDs');
 for (const match of html.matchAll(/\b(?:href|src)="(\.[^"]+)"/g)) {
