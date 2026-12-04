@@ -49,7 +49,7 @@ dist/
   index.html                 中文官网
   robots.txt / sitemap.xml   目标域名索引声明
   assets/
-    site.css / polish.css    基础布局与产品视觉层
+    site.css / studio.css    基础布局与产品视觉层
     site.js                  少量原生交互 JS
     brand.svg                官网标志
     social-card.svg / .png   社交分享预览
@@ -75,7 +75,7 @@ tests/browser.mjs            Edge 交互和响应式检查
 - 基线提交：`5f4e4e9539aa93707ed7091cf73203f8b33b3ecb`
 - 基线标签：`checkpoint-2026-12-04-before-official-site`
 
-视觉精修前另保留已验证的首版提交 `68eaadbdccd2addb7d174d0542cb031366ecd06b`，并已推送标签 `checkpoint-2026-12-04-before-official-site-polish`。视觉层单独保存在 `polish.css`，不增加框架或第三方运行请求。
+视觉精修前另保留已验证的首版提交 `68eaadbdccd2addb7d174d0542cb031366ecd06b`，并已推送标签 `checkpoint-2026-12-04-before-official-site-polish`。该绿色中间设计已被新的蓝紫 Studio 方向覆盖；新视觉层保存在 `studio.css`，不增加框架或第三方运行请求。切换风格前已推送 `checkpoint-2026-12-04-before-blue-studio`，对应提交 `b1b4c00cb04bcfb49bc898979d1e0033e4047919`。
 
 官网实现保持独立提交，精确实现提交和 `git revert --no-edit <完整提交号>` 命令随交付报告给出。回退代码时保留 Git 历史；不使用 `reset --hard`，不涉及软件数据、截图目录、聊天或其他仓库。
 
