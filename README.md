@@ -76,7 +76,7 @@ tests/browser.mjs            Edge 交互和响应式检查
 
 ## Docker 静态部署交接
 
-网站文档根目录为 `dist/`，没有构建步骤、SPA 路由回退或后端接口要求。Docker / Caddy 配置由服务器部署任务统一维护，此仓库不另写一套 Compose 或 Caddyfile。开发预览端口 18847 仅供本机检查，不用作公网服务。
+网站文档根目录为 `dist/`，没有构建步骤、SPA 路由回退或后端接口要求。独立 Docker / Caddy 配置及操作步骤见 [deploy/README.md](deploy/README.md)，实际线上版本和验收见 [deploy/DEPLOYMENT.md](deploy/DEPLOYMENT.md)。开发预览端口 18847 仅供本机检查，不用作公网服务。
 
 - 主域名为 `https://youtmd.com`，canonical、Open Graph 与 sitemap 均使用 `.com`。
 - `youtmd.cn` 应通过 HTTPS 重定向到 `https://youtmd.com{uri}`，保留路径和查询参数；`.cn/downloads/...` 仍能得到对应文件。
