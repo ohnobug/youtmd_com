@@ -17,6 +17,7 @@
   <meta property="og:image:height" content="630">
   <link rel="icon" href="./assets/brand.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/polish.css">
   <script src="./assets/site.js" defer></script>
 </head>
 <body>
@@ -49,15 +50,21 @@
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>为 Windows 桌面而做</p>
-        <h1 id="hero-title">一个小工具，<br><span>顺手一整天。</span></h1>
-        <p class="hero-description">截张图、录段屏、传个文件，<br class="desktop-break">再给桌面添一点自己的样子。<br>妮挺萌哒，把这些小事轻轻收好。</p>
+        <p class="eyebrow"><span class="hero-brand-tag">妮挺萌哒</span>你的桌面好搭子</p>
+        <h1 id="hero-title">顺手的小工具，<br><span>有点萌的桌面。</span></h1>
+        <p class="hero-description">截图、录屏、分享，几次按键就好。<br>让每天的桌面，多一点顺手与喜欢。</p>
         <div class="hero-actions"><a class="button primary" href="https://github.com/ohnobug/youtmd_tool/releases" target="_blank" rel="noopener noreferrer">查看发布状态<span class="sr-only">（新窗口）</span></a><a class="button text-button" href="#screens">先看看界面</a></div>
         <p class="release-note">新版正在 dev 测试中，尚未发布 Release。<br>请以发布页标注的版本与功能为准。</p>
       </div>
       <div class="hero-visual">
-        <div class="visual-heading"><span class="visual-mark" aria-hidden="true">✦</span><span>让桌面有条不紊，也有点可爱。</span><span class="visual-line" aria-hidden="true"></span></div>
-        <div class="hero-screen"><img src="./assets/screenshots/clocks.png" width="720" height="540" fetchpriority="high" alt="桌面时钟实际设置界面：多款圆盘时钟及独立桌面配置"><span class="screen-label">原生界面 · 实际软件截图</span></div>
+        <div class="desktop-stage">
+          <div class="stage-heading"><span class="stage-spark" aria-hidden="true">✦</span><span>MY LITTLE DESKTOP</span><span>自有节奏，自有乐趣。</span></div>
+          <div class="stage-orbit" aria-hidden="true"></div>
+          <div class="hero-screen"><img src="./assets/screenshots/clocks.png" width="720" height="540" fetchpriority="high" alt="桌面时钟实际设置界面：多款圆盘时钟及独立桌面配置"></div>
+          <a class="hero-peek" href="#screens" data-screen-jump="capture" aria-label="查看截图编辑界面"><span><svg class="icon" aria-hidden="true"><use href="#i-capture"/></svg>随手截，慢慢改<kbd>F1</kbd></span><img src="./assets/screenshots/capture.png" width="840" height="600" alt="截图编辑器的红色八点选框和颜色工具栏"></a>
+          <div class="stage-seal" aria-hidden="true"><svg class="icon"><use href="#i-windows"/></svg><span>NATIVE<br>WINDOWS</span></div>
+          <p class="stage-caption">真实软件界面 · 截图使用合成演示内容</p>
+        </div>
         <div class="shortcut-ribbon"><span><kbd>F1</kbd>截个图</span><span><kbd>F2</kbd>录下来</span><span><kbd>F3</kbd>一起看</span></div>
       </div>
     </section>
@@ -67,10 +74,10 @@
     <section class="feature-section section-space" id="features" aria-labelledby="features-title">
       <div class="container"><div class="section-heading"><div><p class="eyebrow">少些切换，多些顺手</p><h2 id="features-title">常用的，都在手边。</h2></div><p>工作时用得上，闲下来也好玩。<br>把日常桌面操作，放进同一套工具。</p></div>
       <div class="feature-grid">
-        <article class="feature-card feature-capture"><svg class="feature-icon" aria-hidden="true"><use href="#i-capture"/></svg><h3>截图，之后也从容</h3><p>悬停选窗、自由框选，松手后还能调整范围。标注、贴到屏幕、提取文字和识别二维码，按需使用。</p><div class="feature-bottom"><span>截图与贴图</span><kbd>F1</kbd></div></article>
+        <article class="feature-card feature-capture"><svg class="feature-icon" aria-hidden="true"><use href="#i-capture"/></svg><h3>截图，之后也从容</h3><p>选窗或框选，松手后还能调整。标注、贴图、提取文字和识别二维码，都按你的节奏来。</p><div class="feature-capture-art" aria-hidden="true"><span class="crop-corner c1"></span><span class="crop-corner c2"></span><span class="crop-corner c3"></span><span class="crop-corner c4"></span><svg class="icon"><use href="#i-capture"/></svg><span>框好这一刻</span><div class="art-colors"><i></i><i></i><i></i><i></i><i></i></div></div><div class="feature-bottom"><a href="#screens" data-screen-jump="capture">看看截图编辑</a><kbd>F1</kbd></div></article>
         <article class="feature-card"><svg class="feature-icon" aria-hidden="true"><use href="#i-record"/></svg><h3>想演示的，录下来</h3><p>选好区域再开始，红框告诉你正在录哪里。支持暂停、标注与移动区域，停止后保存为 MP4。</p><div class="feature-bottom"><span>区域录屏</span><kbd>F2</kbd></div></article>
         <article class="feature-card"><svg class="feature-icon" aria-hidden="true"><use href="#i-live"/></svg><h3>这一块屏幕，一起看</h3><p>选择桌面区域，开始推流后分享观看地址。其他设备用浏览器观看，也支持多人同时加入。</p><div class="feature-bottom"><span>桌面直播</span><kbd>F3</kbd></div></article>
-        <article class="feature-card"><svg class="feature-icon" aria-hidden="true"><use href="#i-share"/></svg><h3>同一局域网，直接传</h3><p>选个文件夹，给对方一个地址。浏览、下载、可选拖放上传，再用 IM 聊几句、发送文件。</p><div class="feature-bottom"><span>IM 文件共享</span><span class="small-tag">浏览器就能用</span></div></article>
+        <article class="feature-card feature-sharing"><svg class="feature-icon" aria-hidden="true"><use href="#i-share"/></svg><h3>同一局域网，直接传</h3><p>一个地址，浏览下载；开启上传，拖放就到。再用 IM 聊几句、发个文件。</p><div class="share-art" aria-hidden="true"><span><svg class="icon"><use href="#i-box"/></svg>项目资料.zip</span><span class="share-art-bridge"></span><span><svg class="icon"><use href="#i-share"/></svg>轻松分享</span></div><div class="feature-bottom"><a href="#screens" data-screen-jump="share">看看 IM 文件共享</a><span class="small-tag">浏览器就能用</span></div></article>
         <article class="feature-card"><svg class="feature-icon" aria-hidden="true"><use href="#i-clock"/></svg><h3>给时间，换个样子</h3><p>36 种时钟样式，从极简圆盘到工作倒计时。多实例、时区与多显示器独立配置，桌面布局自己定。</p><div class="feature-bottom"><span>桌面时钟</span><span class="small-tag">36 种样式</span></div></article>
         <article class="feature-card"><svg class="feature-icon" aria-hidden="true"><use href="#i-cursor"/></svg><h3>小小指针，也有个性</h3><p>鼠标主题覆盖 17 种状态，可调整大小、热点与等待动画。保存后应用，退出时恢复系统指针。</p><div class="feature-bottom"><span>鼠标样式</span><span class="small-tag">17 种状态</span></div></article>
       </div><p class="feature-footnote">F1 / F2 / F3 为默认按键，可在设置中修改或停用。录屏与直播目前仅包含画面，不采集声音。</p></div>

@@ -4,6 +4,8 @@
 
 `dist/assets/brand.svg`、`social-card.svg` 与对应 PNG 为官网原创矢量设计，随本仓库自有代码采用 MIT 协议。
 
+首屏工作台、截图选区示意和文件分享示意由原生 CSS / SVG 绘制，仅作功能插画；实际软件截图保留原始内容。
+
 ## 软件界面截图
 
 `dist/assets/screenshots/` 中图片来自 [妮挺萌哒软件仓库](https://github.com/ohnobug/youtmd_tool/tree/dev/docs/screenshots) 的实际界面与合成演示数据，没有截取用户私人桌面、聊天或文件内容。

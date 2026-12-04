@@ -64,6 +64,10 @@ try {
     await page.keyboard.press('ArrowLeft');
     check(await page.locator('#preview-title').innerText() === '截图编辑', `${width}: preview previous key`);
     await page.getByRole('button', { name: '关闭图片预览' }).click();
+    await page.getByRole('link', { name: '看看 IM 文件共享', exact: true }).click();
+    check(await page.locator('#tab-share').getAttribute('aria-selected') === 'true', `${width}: feature link opens its corresponding real panel`);
+    await page.getByRole('link', { name: '查看截图编辑界面', exact: true }).click();
+    check(await tabs.first().getAttribute('aria-selected') === 'true', `${width}: hero preview opens screenshot panel`);
     await page.locator('summary').first().click();
     check(await page.locator('details').first().getAttribute('open') !== null, `${width}: FAQ works`);
     await page.locator('summary').first().click();

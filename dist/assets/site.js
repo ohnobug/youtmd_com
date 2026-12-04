@@ -37,6 +37,12 @@
       if (next !== undefined) { event.preventDefault(); selectTab(tabs[next], true); }
     });
   });
+  document.querySelectorAll('[data-screen-jump]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const tab = tabs.find((item) => item.dataset.tab === link.dataset.screenJump);
+      if (tab) selectTab(tab);
+    });
+  });
 
   const previews = [...document.querySelectorAll('[data-image]')];
   const dialog = document.querySelector('.image-dialog');

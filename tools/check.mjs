@@ -21,4 +21,12 @@ for (const match of html.matchAll(/<img\b[^>]*>/g)) check(/\balt="[^"]*"/.test(m
 for (const match of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) check(/rel="noopener noreferrer"/.test(match[0]), 'External tab isolation');
 check((html.match(/role="tab"/g) || []).length === 6, 'Six real interface tabs');
 check((html.match(/role="tabpanel"/g) || []).length === 6, 'Six corresponding panels');
+const luminance = (hex) => {
+  const channels = hex.match(/../g).map(value => parseInt(value, 16) / 255).map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+  return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+};
+for (const [text, background] of [['18372e','ffffff'],['ffffff','153c31'],['56685f','ffffff'],['d6e5dc','183f33'],['315538','f1f7e9']]) {
+  const values = [luminance(text), luminance(background)].sort((a,b) => b-a);
+  check((values[0] + .05) / (values[1] + .05) >= 4.5, `Normal text contrast ${text}/${background}`);
+}
 console.log(`PASS ${checks} static integrity checks`);
