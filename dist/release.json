@@ -1,7 +1,7 @@
 {
   "product": "妮挺萌哒",
-  "version": "1.0.0",
-  "releaseDate": "2026-12-04",
+  "version": "1.0.1",
+  "releaseDate": "2026-12-07",
   "platform": "windows",
   "architecture": "x64",
   "author": "ohnobug",
@@ -9,26 +9,26 @@
   "source": {
     "repository": "https://github.com/ohnobug/youtmd_tool",
     "branch": "dev",
-    "commit": "24a2f4df2bea280eda343c2a34780e6b42595175"
+    "commit": "bbf14acf065b65294c527895a9636fc1dc3283bd"
   },
-  "defaultDownload": "https://youtmd.com/downloads/youtmd-tool-1.0.0-windows-x64.zip",
+  "defaultDownload": "https://youtmd.com/downloads/youtmd-tool-1.0.1-windows-x64.zip",
   "checksums": "https://youtmd.com/downloads/SHA256SUMS.txt",
   "packages": [
     {
       "variant": "lite",
-      "filename": "youtmd-tool-1.0.0-windows-x64.zip",
-      "bytes": 12060285,
-      "sha256": "9547e6dc2e662749796fd8fee41daaeb509b1604bbb5289aa0f7385460ff1a94",
+      "filename": "youtmd-tool-1.0.1-windows-x64.zip",
+      "bytes": 12067478,
+      "sha256": "19901c217b211588ccef81d8c7712b3f70881ed33e8e310f08d6451019a2ed3b",
       "ocrIncluded": false,
-      "url": "https://youtmd.com/downloads/youtmd-tool-1.0.0-windows-x64.zip"
+      "url": "https://youtmd.com/downloads/youtmd-tool-1.0.1-windows-x64.zip"
     },
     {
       "variant": "ocr",
-      "filename": "youtmd-tool-1.0.0-windows-x64-ocr.zip",
-      "bytes": 124106903,
-      "sha256": "659246d062ebfd94621044983a23fea5179e2991b0df99a84eb7b7a652b28008",
+      "filename": "youtmd-tool-1.0.1-windows-x64-ocr.zip",
+      "bytes": 124114096,
+      "sha256": "74764c9bef4df3a10bb9d43c50494ff746f4559b77a19a44785c0d3b75192b64",
       "ocrIncluded": true,
-      "url": "https://youtmd.com/downloads/youtmd-tool-1.0.0-windows-x64-ocr.zip"
+      "url": "https://youtmd.com/downloads/youtmd-tool-1.0.1-windows-x64-ocr.zip"
     }
   ]
 }

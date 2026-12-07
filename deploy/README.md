@@ -19,7 +19,7 @@
 
 1. 在 `dev` 确认任务相关文件已提交并推送；大改前创建并推送日期检查点。记录当前官网的 `docker inspect` 镜像 ID、Compose 配置、站点路径、源提交和其他容器状态。
 2. 用 `git archive <已提交commit> dist` 导出静态文件，上传到新的 release 目录。同步该提交的 `deploy/compose.yaml` 和 `deploy/Caddyfile` 到 `/opt/youtmd/`。不要上传 `.git`、node_modules 或凭据。
-3. 将最终 ZIP 先上传为 `.uploading`，比较本地和服务器字节数及 SHA-256 后原子改名。只对新版本文件操作，不覆盖已发布的同名不同内容包。两行校验文件使用 `sha256  filename` 格式。
+3. 将最终 ZIP 先上传至不公开的 `operations/` 暂存目录并命名为 `.uploading`，比较本地和服务器字节数及 SHA-256 后原子移入 `downloads/`。只对新版本文件操作，不覆盖已发布的同名不同内容包。每版两行校验文件使用 `sha256  filename` 格式，保存为 `SHA256SUMS-<版本>.txt`；公开的 `SHA256SUMS.txt` 聚合保留已发布各版的校验行，先在私有目录生成，再原子替换。
 4. 设置 `/opt/youtmd/.env`：
 
    ```dotenv
