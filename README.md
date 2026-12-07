@@ -7,7 +7,7 @@
 
 中文静态产品官网，介绍原生 Windows 便携桌面工具：截屏与贴图、MP4 录屏、桌面直播、局域网 IM 文件共享、桌面时钟与鼠标样式。
 
-当前软件下载版本为 **1.0.1**，面向 Windows 10 / 11 x64。官网提供轻量版和 OCR 完整版两款便携 ZIP，直接从官网服务器下载，不依赖 GitHub Release；源码开发仍在 `dev` 分支。Mac 基础源码与当前 Windows 功能不同，页面已明确说明。
+当前软件下载版本为 **1.0.2**，面向 Windows 10 / 11 x64。官网提供轻量版和 OCR 完整版两款便携 ZIP，直接从官网服务器下载，不依赖 GitHub Release；源码开发仍在 `dev` 分支。Mac 基础源码与当前 Windows 功能不同，页面已明确说明。
 
 用户已授权 Docker 部署至 `youtmd.com` 与 `youtmd.cn`。此仓库负责静态网站和下载入口，服务器部署、镜像、证书与上线验收由部署任务维护；本仓库不会在 push 时自动发布。具体公网状态以部署任务的实际验证记录为准，不把本地浏览器测试视作部署成功。
 
@@ -15,13 +15,13 @@
 
 | 文件 | 用途 | 官方地址 |
 | --- | --- | --- |
-| `youtmd-tool-1.0.1-windows-x64.zip` | 默认轻量版，含直播组件与 native QR，OCR 可在设置中按需安装 | <https://youtmd.com/downloads/youtmd-tool-1.0.1-windows-x64.zip> |
-| `youtmd-tool-1.0.1-windows-x64-ocr.zip` | OCR 完整版，另含离线 Python 推理环境与 PP-OCR 模型，无需首次下载 | <https://youtmd.com/downloads/youtmd-tool-1.0.1-windows-x64-ocr.zip> |
+| `youtmd-tool-1.0.2-windows-x64.zip` | 默认轻量版，含直播组件与 native QR，OCR 可在设置中按需安装 | <https://youtmd.com/downloads/youtmd-tool-1.0.2-windows-x64.zip> |
+| `youtmd-tool-1.0.2-windows-x64-ocr.zip` | OCR 完整版，另含离线 Python 推理环境与 PP-OCR 模型，无需首次下载 | <https://youtmd.com/downloads/youtmd-tool-1.0.2-windows-x64-ocr.zip> |
 | `SHA256SUMS.txt` | 两款包的 SHA-256 校验值 | <https://youtmd.com/downloads/SHA256SUMS.txt> |
 
 下载卡显示的大小和校验值应来自本次实际打包输出。ZIP 作为服务器独立的只读下载文件维护，不将大体积安装包提交至官网 Git。上传并核对实际文件后，才进行公网下载验收。不会通过前端脚本合成下载或跳到旧软件仓库。
 
-1.0.0 两款 ZIP 保持原 URL 和内容不变。`SHA256SUMS.txt` 保留各已发布版本的校验行，另提供 `SHA256SUMS-1.0.0.txt` 与 `SHA256SUMS-1.0.1.txt`；官网默认入口指向 1.0.1。
+1.0.0 与 1.0.1 两版 ZIP 保持原 URL 和内容不变。`SHA256SUMS.txt` 保留各已发布版本的校验行，另提供 `SHA256SUMS-1.0.0.txt`、`SHA256SUMS-1.0.1.txt` 与 `SHA256SUMS-1.0.2.txt`；官网默认入口指向 1.0.2。
 
 Windows N 版可能需安装 Media Feature Pack 才能录屏。当前录屏与直播只包含画面；两种便携包完整解压后运行，保留 `data` 与媒体目录。
 

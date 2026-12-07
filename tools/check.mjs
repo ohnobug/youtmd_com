@@ -12,11 +12,11 @@ check(!/OffWorkCountdown|妮挺萌嗒|办工具王/.test(html), 'Current brand a
 check(!/<script[^>]+src="https?:/.test(html) && !/<link[^>]+rel="stylesheet"[^>]+href="https?:/.test(html), 'No external script, font or stylesheet');
 check(!html.includes('releases/latest/download'), 'No fabricated download');
 check(!/尚未发布|查看发布状态|dev 测试|处于 dev/.test(html), 'Superseded development-only marketing removed');
-check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.0.1-windows-x64.zip'), 'Versioned lightweight package link');
-check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.0.1-windows-x64-ocr.zip'), 'Versioned OCR package link');
+check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.0.2-windows-x64.zip'), 'Versioned lightweight package link');
+check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.0.2-windows-x64-ocr.zip'), 'Versioned OCR package link');
 check(html.includes('https://youtmd.com/downloads/SHA256SUMS.txt'), 'Public checksum file link');
 const release = JSON.parse(await readFile(resolve(root, 'release.json'), 'utf8'));
-check(release.product === '妮挺萌哒' && release.version === '1.0.1', 'Published product and version');
+check(release.product === '妮挺萌哒' && release.version === '1.0.2', 'Published product and version');
 check(release.source.branch === 'dev' && /^[a-f0-9]{40}$/.test(release.source.commit), 'Auditable software source commit on dev');
 check(release.packages.length === 2 && release.defaultDownload === release.packages[0].url, 'Exactly two packages and lightweight default');
 for (const pkg of release.packages) {
