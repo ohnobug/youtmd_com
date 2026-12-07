@@ -104,6 +104,8 @@ tests/browser.mjs            Edge 交互和响应式检查
 
 官网实现保持独立提交，精确实现提交和 `git revert --no-edit <完整提交号>` 命令随交付报告给出。回退代码时保留 Git 历史；不使用 `reset --hard`，不涉及软件数据、截图目录、聊天或其他仓库。
 
+1.0.2 发布前基线为 `06ce8dc263c56ec2e152fcd2faec033104847207`，标签 `checkpoint-2026-12-07-before-1.0.2-site-release` 已推送。当前正式版本、两包 SHA、线上配置和恢复到 1.0.1 的命令见 [部署记录](deploy/DEPLOYMENT.md)。三个版本的下载均保留。
+
 ## 协议
 
 官网自有源码与原创矢量标志采用 [MIT](LICENSE)。第三方素材保留其各自许可，见 [ASSETS.md](ASSETS.md)。
