@@ -24,10 +24,10 @@ try {
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}: no horizontal overflow`);
     const heroButton = await page.locator('.hero-actions .primary').boundingBox();
     check(heroButton.y + heroButton.height <= height, `${width}: main action above fold`);
-    check(await page.locator('.hero-actions .primary').getAttribute('href') === 'https://youtmd.com/downloads/youtmd-tool-1.1.1-windows-x64.zip', `${width}: real default package download`);
-    check(await page.locator('.release-note').innerText().then(text => text.includes('v1.1.1') && text.includes('Windows 10 / 11 x64')), `${width}: version and supported system explicit`);
+    check(await page.locator('.hero-actions .primary').getAttribute('href') === 'https://youtmd.com/downloads/youtmd-tool-1.1.2-windows-x64.zip', `${width}: real default package download`);
+    check(await page.locator('.release-note').innerText().then(text => text.includes('v1.1.2') && text.includes('Windows 10 / 11 x64')), `${width}: version and supported system explicit`);
     check(await page.locator('.package-download').count() === 2, `${width}: exactly two Windows download variants`);
-    check(await page.locator('[data-package="ocr"]').getAttribute('href') === 'https://youtmd.com/downloads/youtmd-tool-1.1.1-windows-x64-ocr.zip', `${width}: full OCR package URL`);
+    check(await page.locator('[data-package="ocr"]').getAttribute('href') === 'https://youtmd.com/downloads/youtmd-tool-1.1.2-windows-x64-ocr.zip', `${width}: full OCR package URL`);
     check(await page.locator('.download-section').innerText().then(text => text.includes('原生 C++') && text.includes('无需 Python') && text.includes('Media Feature Pack')), `${width}: truthful OCR runtime and Windows N requirements`);
     check(await page.locator('.download-support a').getAttribute('href') === 'https://youtmd.com/downloads/SHA256SUMS.txt', `${width}: official SHA256 checksum URL`);
     await page.locator('#downloads').screenshot({ path: resolve(output, `downloads-${width}.png`) });

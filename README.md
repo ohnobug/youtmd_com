@@ -7,7 +7,7 @@
 
 中文静态产品官网，介绍原生 Windows 便携桌面工具：截屏与贴图、MP4 录屏、桌面直播、局域网 IM 文件共享、桌面时钟与鼠标样式。
 
-本分支保留 **1.1.1 未发布准备**；实际官网仍为 **1.1.0**。1.1.1 仅作本地与源码检查点，不公开发布；下一正式发布等待 1.1.2 最终资产。以下下载表是未发布准备清单，不代表线上可取文件。软件面向 Windows 10 / 11 x64。官网提供轻量版和 OCR 完整版两款便携 ZIP，提供官网直链与 GitHub Release 下载入口；源码开发仍在 `dev` 分支。Mac 基础源码与当前 Windows 功能不同，页面已明确说明。
+本分支准备 **1.1.2 正式发布**；当前生产官网仍为 **1.1.0**，收到最终上线 GO 前仅私有暂存。1.1.1 从未公开发布，其检查点与私有文件保持原样。软件面向 Windows 10 / 11 x64；官网提供轻量版和 OCR 完整版两款便携 ZIP、官网直链与 GitHub Release 入口，源码开发仍在 `dev`。Mac 基础源码与当前 Windows 功能不同，页面已明确说明。以下 1.1.2 下载信息仅在完成上线验收后生效。
 
 用户已授权 Docker 部署至 `youtmd.com` 与 `youtmd.cn`。此仓库负责静态网站和下载入口，服务器部署、镜像、证书与上线验收由部署任务维护；本仓库不会在 push 时自动发布。具体公网状态以部署任务的实际验证记录为准，不把本地浏览器测试视作部署成功。
 
@@ -15,19 +15,21 @@
 
 | 文件 | 用途 | 官方地址 |
 | --- | --- | --- |
-| `youtmd-tool-1.1.1-windows-x64.zip` | 默认轻量版，含原生 QR 和 OCR 安装组件；不预装 ORT、SRS 或模型 | <https://youtmd.com/downloads/youtmd-tool-1.1.1-windows-x64.zip> |
-| `youtmd-tool-1.1.1-windows-x64-ocr.zip` | 完整版，含原生 C++ OCR、ORT、量化模型与 SRS；无需 Python，可离线使用 | <https://youtmd.com/downloads/youtmd-tool-1.1.1-windows-x64-ocr.zip> |
+| `youtmd-tool-1.1.2-windows-x64.zip` | 默认轻量版，含原生 QR 和 OCR 安装组件；不预装 ORT、SRS 或模型 | <https://youtmd.com/downloads/youtmd-tool-1.1.2-windows-x64.zip> |
+| `youtmd-tool-1.1.2-windows-x64-ocr.zip` | 完整版，含原生 C++ OCR、ORT、量化模型与 SRS；无需 Python，可离线使用 | <https://youtmd.com/downloads/youtmd-tool-1.1.2-windows-x64-ocr.zip> |
 | `SHA256SUMS.txt` | 两款包的 SHA-256 校验值 | <https://youtmd.com/downloads/SHA256SUMS.txt> |
 
 下载卡显示的大小和校验值应来自本次实际打包输出。ZIP 作为服务器独立的只读下载文件维护，不将大体积安装包提交至官网 Git。上传并核对实际文件后，才进行公网下载验收。不会通过前端脚本合成下载或跳到旧软件仓库。
 
-此前所有版本的软件 ZIP 与模型文件保持原 URL 和内容不变。`SHA256SUMS.txt` 保留各已发布版本的校验行，另提供 `SHA256SUMS-1.0.0.txt`、`SHA256SUMS-1.0.1.txt`、`SHA256SUMS-1.0.2.txt` 、`SHA256SUMS-1.1.0.txt` 与 `SHA256SUMS-1.1.1.txt`；官网默认入口指向 1.1.1。
+此前所有版本的软件 ZIP 与模型文件保持原 URL 和内容不变。`SHA256SUMS.txt` 保留各已发布版本的校验行，另提供各已发布版本的独立清单。1.1.2 发布时新增三行及 `SHA256SUMS-1.1.2.txt`，不会发布 1.1.1。
 
-1.1.0 OCR 采用原生 C++，不再需要 Python。轻量版在设置中安装 OCR 时，联网从微软官方获取 ONNX Runtime，并下载官网量化模型 `https://youtmd.com/downloads/ocr-int8-models-1.1.1.zip`；该独立组件也纳入 SHA 清单与 `release.json.components`，发布前必须上传并核验。完整版附带全部运行组件和模型。
+1.1.0 OCR 采用原生 C++，不再需要 Python。轻量版在设置中安装 OCR 时，联网从微软官方获取 ONNX Runtime，并下载官网量化模型 `https://youtmd.com/downloads/ocr-int8-models-1.1.2.zip`；该独立组件也纳入 SHA 清单与 `release.json.components`，发布前必须上传并核验。完整版附带全部运行组件和模型。
 
 量化采用 INT8 权重与 FP32 激活，模型由 15.4 MiB 缩至 4.3 MiB，28 个验证样本的 CER 未增加，并非全 INT8 计算。可压缩的程序组件使用 UPX，带 CFG 的 DLL 保留原样。直播 HTTP 使用 Free Pascal 原生实现，移除 lighttpd，推流仍使用 SRS；浏览器鼠标键盘反控默认关闭，单个控制端，支持中文输入。直播与 IM 均支持编辑或随机生成访问密钥；直播网络接口可选，运行中即时更新链接，直播框工具栏自动隐藏，操作居中、复制靠右。原生界面语言保存后即时切换，无需重启。
 
-1.1.1 热修复：F1 空尺寸与 F3 零宽工具栏；直播描框持续置顶、不可最小化，自动 / 手动隐藏仅隐藏工具栏；绘图立即显示，Esc 只退出绘图不结束直播；F1 编辑期间暂停绘图输入；空字段不再显示内部控件名称。
+1.1.2 一并包含显示修复：F1 空尺寸与 F3 零宽工具栏；直播描框持续置顶、不可最小化，自动 / 手动隐藏仅隐藏工具栏；绘图立即显示，Esc 只退出绘图不结束直播；F1 编辑期间暂停绘图输入；空字段不再显示内部控件名称。
+
+1.1.2 新增原生 GIF 转换：预览、时段、尺寸、1–50 FPS、64 / 128 / 256 色、抖动和循环设置，后台可取消，无需 FFmpeg。贴图支持焦点缩放；直播有预生成二维码、可拖动悬浮球与 IM 双向服务入口。网页控制与粘贴文件分别由本机授权且默认关闭；粘贴仅面向当前活动 Explorer 物理文件夹或桌面，不删除来源、不覆盖同名文件。新默认共享目录为 `share_data`，错误提示支持七语。录屏与直播 1–240 FPS 为配置范围，本次设备实测 120 / 144 / 165 FPS 通过，240 FPS 明确拒绝，不承诺其稳定。
 
 Windows N 版可能需安装 Media Feature Pack 才能录屏。当前录屏与直播只包含画面；两种便携包完整解压后运行，保留 `data` 与媒体目录。
 
@@ -114,7 +116,9 @@ tests/browser.mjs            Edge 交互和响应式检查
 
 1.1.0 官网发布前基线为 `dc19a04b2b14c527f8bbdcaad9ae681613b6c763`，已推送标签 `checkpoint-2026-12-08-before-1.1.0-site-release`。线上 1.0.2 镜像、站点路径和其他容器基线另存于 `/opt/youtmd/operations/20261208-before-1.1.0/`。恢复网站时保留所有历史下载和数据。
 
-1.1.1 官网更新前基线为 `7257819c687085a0504e58cdd2add7e7d212b822`，已推送标签 `checkpoint-2026-12-08-before-1.1.1-site-release`。服务器 1.1.0 配置与历史资产清单保存于 `/opt/youtmd/operations/20261208-before-1.1.1/`，官网切换另等最终上线 GO。
+1.1.1 未发布准备前基线为 `7257819c687085a0504e58cdd2add7e7d212b822`，已推送标签 `checkpoint-2026-12-08-before-1.1.1-site-release`。服务器 1.1.0 配置与历史资产清单保存于 `/opt/youtmd/operations/20261208-before-1.1.1/`，官网切换另等最终上线 GO。
+
+1.1.2 官网准备前基线为 `0daa4d82fb9069142e23128959979b757bf2e973`，标签 `checkpoint-2026-12-08-before-1.1.2-site-release` 已推送。生产 1.1.0 快照位于 `/opt/youtmd/operations/20261208-before-1.1.2/`；本轮私有准备与精确恢复命令见 [1.1.2 准备记录](deploy/PREPARE-1.1.2.md)。
 
 ## 协议
 

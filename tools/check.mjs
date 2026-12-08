@@ -12,16 +12,21 @@ check(!/OffWorkCountdown|妮挺萌嗒|办工具王/.test(html), 'Current brand a
 check(!/<script[^>]+src="https?:/.test(html) && !/<link[^>]+rel="stylesheet"[^>]+href="https?:/.test(html), 'No external script, font or stylesheet');
 check(!html.includes('releases/latest/download'), 'No fabricated download');
 check(!/尚未发布|查看发布状态|dev 测试|处于 dev/.test(html), 'Superseded development-only marketing removed');
-check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.1.1-windows-x64.zip'), 'Versioned lightweight package link');
-check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.1.1-windows-x64-ocr.zip'), 'Versioned OCR package link');
+check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.1.2-windows-x64.zip'), 'Versioned lightweight package link');
+check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.1.2-windows-x64-ocr.zip'), 'Versioned OCR package link');
 check(html.includes('https://youtmd.com/downloads/SHA256SUMS.txt'), 'Public checksum file link');
 const release = JSON.parse(await readFile(resolve(root, 'release.json'), 'utf8'));
-check(release.product === '妮挺萌哒' && release.version === '1.1.1', 'Published product and version');
+check(release.product === '妮挺萌哒' && release.version === '1.1.2', 'Published product and version');
+check(!html.includes('1.1.1') && !JSON.stringify(release).includes('1.1.1'), 'Unpublished 1.1.1 is absent from public entries');
+check(html.includes('无需 FFmpeg') && html.includes('1–50 FPS') && html.includes('64 / 128 / 256 色'), 'Native GIF limits and controls are explicit');
+check(html.includes('分别由本机授权') && html.includes('均默认关闭') && html.includes('不删除来源、不覆盖同名文件'), 'Control and file paste permissions are independent and preserve sources');
+check(html.includes('240 FPS 明确拒绝') && html.includes('120 / 144 / 165 FPS') && html.includes('不承诺 240 FPS 稳定运行'), 'High FPS validation limits are preserved');
+check(html.includes('share_data') && html.includes('七语') && html.includes('焦点缩放'), 'Release functionality and default share directory are described');
 check(release.source.branch === 'dev' && /^[a-f0-9]{40}$/.test(release.source.commit), 'Auditable software source commit on dev');
 check(release.packages.length === 2 && release.defaultDownload === release.packages[0].url, 'Exactly two packages and lightweight default');
 check(release.components?.length === 1, 'Native OCR models component published separately');
 for (const component of release.components || []) {
-  check(component.url === `https://youtmd.com/downloads/${component.filename}` && component.filename === 'ocr-int8-models-1.1.1.zip', 'Installer model URL fixed to verified component');
+  check(component.url === `https://youtmd.com/downloads/${component.filename}` && component.filename === 'ocr-int8-models-1.1.2.zip', 'Installer model URL fixed to verified component');
   check(Number.isSafeInteger(component.bytes) && component.bytes > 0 && /^[a-f0-9]{64}$/.test(component.sha256), 'Actual component bytes and SHA-256 required');
 }
 for (const pkg of release.packages) {
