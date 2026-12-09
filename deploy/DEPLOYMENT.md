@@ -41,14 +41,14 @@
 
 证据：本地 artifacts/live-verification-1.1.2.json；服务器 operations/release-1.1.2-ca85f54.*，其中 .https-stream.json 记录三完整流 SHA，.all-assets-verified.txt 记录十二文件磁盘 SHA。发布脚本保存在私有 staging，不向公网开放。
 
-主任务已收到三资产完整 HTTPS SHA 通过的明确 GO，可推应用 v1.1.2 触发 GitHub Actions。工作流从官网获取三资产并核对应用 manifest 后创建 Release，主任务独立验收；官网成功不等同 GitHub Release 已完成。本任务不推应用 tag，未发布的 v1.1.1 不推送。
+主任务在三资产完整 HTTPS SHA 验证后推送应用 v1.1.2，GitHub Actions 从官网获取资产并按应用 manifest 验 SHA，已成功创建 [GitHub Release v1.1.2](https://github.com/ohnobug/youtmd_tool/releases/tag/v1.1.2)。主任务另经公开 GitHub API 核实：它是 latest，非 draft / prerelease，tag 指向 `5efc311f648b6b8f646ceb79250c6853de908628`，发布时间 `2026-12-09T04:21:25Z`；四资产为三 ZIP 与 SHA256SUMS，ZIP 的 bytes / digest 逐项一致。[Windows 发布工作流 48227811358](https://github.com/ohnobug/youtmd_tool/actions/runs/48227811358) 成功（job 148043807420）。未公开 v1.1.1；Mac 检查工作流仅上传测试 artifact，不修改本次 Release。
 
 ## Git 检查点与源码恢复
 
 - checkpoint-2026-12-08-before-1.1.2-site-release → `0daa4d82fb9069142e23128959979b757bf2e973`。
 - checkpoint-2026-12-09-before-1.1.2-publish → `ca85f54942d263076161d793581ed82ab56fda15`。
 
-两标签均已推送。内容实现与本发布记录分别提交，最终交付提供两个完整提交号及按倒序撤销的精确 git revert 命令。Git revert 不会自动切换线上，不使用 reset --hard；恢复生产优先复用下述已验证目录。
+两标签均已推送。内容实现、正式部署记录及 GitHub Release 确认保持本任务独立提交，最终交付提供完整提交号及按倒序撤销的精确 git revert 命令。Git revert 不会自动切换线上，不使用 reset --hard；恢复生产优先复用下述已验证目录。
 
 ## 精确恢复 1.1.0 官网
 
