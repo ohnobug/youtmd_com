@@ -7,7 +7,7 @@
 
 中文静态产品官网，介绍原生 Windows 便携桌面工具：截屏与贴图、MP4 录屏、桌面直播、局域网 IM 文件共享、桌面时钟与鼠标样式。
 
-本分支准备 **1.1.2 正式发布**；当前生产官网仍为 **1.1.0**，收到最终上线 GO 前仅私有暂存。1.1.1 从未公开发布，其检查点与私有文件保持原样。软件面向 Windows 10 / 11 x64；官网提供轻量版和 OCR 完整版两款便携 ZIP、官网直链与 GitHub Release 入口，源码开发仍在 `dev`。Mac 基础源码与当前 Windows 功能不同，页面已明确说明。以下 1.1.2 下载信息仅在完成上线验收后生效。
+官网已于 **2026-12-09 发布 1.1.2**，三份资产均通过公网 HTTPS 验证。1.1.1 从未公开发布，其检查点与私有文件保持原样。软件面向 Windows 10 / 11 x64；官网提供轻量版和 OCR 完整版两款便携 ZIP、官网直链与 GitHub Release 入口，源码开发仍在 `dev`。Mac 基础源码与当前 Windows 功能不同，页面已明确说明。以下下载信息对应当前正式版本。
 
 用户已授权 Docker 部署至 `youtmd.com` 与 `youtmd.cn`。此仓库负责静态网站和下载入口，服务器部署、镜像、证书与上线验收由部署任务维护；本仓库不会在 push 时自动发布。具体公网状态以部署任务的实际验证记录为准，不把本地浏览器测试视作部署成功。
 
@@ -17,13 +17,14 @@
 | --- | --- | --- |
 | `youtmd-tool-1.1.2-windows-x64.zip` | 默认轻量版，含原生 QR 和 OCR 安装组件；不预装 ORT、SRS 或模型 | <https://youtmd.com/downloads/youtmd-tool-1.1.2-windows-x64.zip> |
 | `youtmd-tool-1.1.2-windows-x64-ocr.zip` | 完整版，含原生 C++ OCR、ORT、量化模型与 SRS；无需 Python，可离线使用 | <https://youtmd.com/downloads/youtmd-tool-1.1.2-windows-x64-ocr.zip> |
-| `SHA256SUMS.txt` | 两款包的 SHA-256 校验值 | <https://youtmd.com/downloads/SHA256SUMS.txt> |
+| `ocr-int8-models-1.1.2.zip` | 按需 OCR 安装器使用的量化模型组件 | <https://youtmd.com/downloads/ocr-int8-models-1.1.2.zip> |
+| `SHA256SUMS.txt` | 软件包与模型组件的 SHA-256 校验值 | <https://youtmd.com/downloads/SHA256SUMS.txt> |
 
 下载卡显示的大小和校验值应来自本次实际打包输出。ZIP 作为服务器独立的只读下载文件维护，不将大体积安装包提交至官网 Git。上传并核对实际文件后，才进行公网下载验收。不会通过前端脚本合成下载或跳到旧软件仓库。
 
-此前所有版本的软件 ZIP 与模型文件保持原 URL 和内容不变。`SHA256SUMS.txt` 保留各已发布版本的校验行，另提供各已发布版本的独立清单。1.1.2 发布时新增三行及 `SHA256SUMS-1.1.2.txt`，不会发布 1.1.1。
+此前所有版本的软件 ZIP 与模型文件保持原 URL 和内容不变。`SHA256SUMS.txt` 保留各已发布版本的校验行，另提供各已发布版本的独立清单。1.1.2 已新增三行及 `SHA256SUMS-1.1.2.txt`，不会发布 1.1.1。
 
-1.1.0 OCR 采用原生 C++，不再需要 Python。轻量版在设置中安装 OCR 时，联网从微软官方获取 ONNX Runtime，并下载官网量化模型 `https://youtmd.com/downloads/ocr-int8-models-1.1.2.zip`；该独立组件也纳入 SHA 清单与 `release.json.components`，发布前必须上传并核验。完整版附带全部运行组件和模型。
+1.1.0 OCR 采用原生 C++，不再需要 Python。轻量版在设置中安装 OCR 时，联网从微软官方获取 ONNX Runtime，并下载官网量化模型 `https://youtmd.com/downloads/ocr-int8-models-1.1.2.zip`；该独立组件也纳入 SHA 清单与 `release.json.components`，本次已上传并核验。完整版附带全部运行组件和模型。
 
 量化采用 INT8 权重与 FP32 激活，模型由 15.4 MiB 缩至 4.3 MiB，28 个验证样本的 CER 未增加，并非全 INT8 计算。可压缩的程序组件使用 UPX，带 CFG 的 DLL 保留原样。直播 HTTP 使用 Free Pascal 原生实现，移除 lighttpd，推流仍使用 SRS；浏览器鼠标键盘反控默认关闭，单个控制端，支持中文输入。直播与 IM 均支持编辑或随机生成访问密钥；直播网络接口可选，运行中即时更新链接，直播框工具栏自动隐藏，操作居中、复制靠右。原生界面语言保存后即时切换，无需重启。
 
@@ -118,7 +119,7 @@ tests/browser.mjs            Edge 交互和响应式检查
 
 1.1.1 未发布准备前基线为 `7257819c687085a0504e58cdd2add7e7d212b822`，已推送标签 `checkpoint-2026-12-08-before-1.1.1-site-release`。服务器 1.1.0 配置与历史资产清单保存于 `/opt/youtmd/operations/20261208-before-1.1.1/`，官网切换另等最终上线 GO。
 
-1.1.2 官网准备前基线为 `0daa4d82fb9069142e23128959979b757bf2e973`，标签 `checkpoint-2026-12-08-before-1.1.2-site-release` 已推送。生产 1.1.0 快照位于 `/opt/youtmd/operations/20261208-before-1.1.2/`；本轮私有准备与精确恢复命令见 [1.1.2 准备记录](deploy/PREPARE-1.1.2.md)。
+1.1.2 官网准备前基线为 `0daa4d82fb9069142e23128959979b757bf2e973`，标签 `checkpoint-2026-12-08-before-1.1.2-site-release` 已推送。生产 1.1.0 快照位于 `/opt/youtmd/operations/20261208-before-1.1.2/`；私有准备见 [1.1.2 准备记录](deploy/PREPARE-1.1.2.md)。2026-12-09 已再次保存实际发布前快照 `/opt/youtmd/operations/20261209-before-1.1.2/`，已推送 `checkpoint-2026-12-09-before-1.1.2-publish`（`ca85f54942d263076161d793581ed82ab56fda15`）；正式上线验证与精确恢复命令见 [部署记录](deploy/DEPLOYMENT.md)。
 
 ## 协议
 
