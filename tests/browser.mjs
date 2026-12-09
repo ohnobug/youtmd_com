@@ -19,7 +19,7 @@ try {
     page.on('requestfailed', (request) => errors.push(request.url()));
     page.on('request', (request) => requests.push(request.url()));
     await page.goto(base, { waitUntil: 'networkidle' });
-    check(await page.title() === 'Youtmd · 顺手好用的原生 Windows 桌面工具', `${width}: current title`);
+    check(await page.title() === 'Youtmd · 截图说重点，录屏讲明白', `${width}: current title`);
     check(await page.locator('h1').count() === 1, `${width}: single h1`);
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}: no horizontal overflow`);
     const heroButton = await page.locator('.hero-actions .primary').boundingBox();
@@ -28,7 +28,7 @@ try {
     check(await page.locator('.release-note').innerText().then(text => text.includes('v1.1.6') && text.includes('Windows 10 / 11 x64')), `${width}: version and supported system explicit`);
     check(await page.locator('.package-download').count() === 2, `${width}: exactly two Windows download variants`);
     check(await page.locator('[data-package="ocr"]').getAttribute('href') === 'https://youtmd.com/downloads/youtmd-tool-1.1.6-windows-x64-ocr.zip', `${width}: full OCR package URL`);
-    check(await page.locator('.download-section').innerText().then(text => text.includes('原生 C++') && text.includes('无需 Python') && text.includes('Media Feature Pack')), `${width}: truthful OCR runtime and Windows N requirements`);
+    check(await page.locator('.download-section').innerText().then(text => text.includes('断网也能提取文字') && text.includes('完整解压') && !/修复|花屏|Canvas/.test(text)), `${width}: clear version choice and install copy`);
     check(await page.locator('.download-support a').getAttribute('href') === 'https://youtmd.com/downloads/SHA256SUMS.txt', `${width}: official SHA256 checksum URL`);
     await page.locator('#downloads').screenshot({ path: resolve(output, `downloads-${width}.png`) });
     check(await page.locator('.download-section').evaluate(element => { const r = element.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && element.scrollWidth <= element.clientWidth; }), `${width}: package cards fit without horizontal overflow`);

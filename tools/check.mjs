@@ -18,16 +18,7 @@ check(html.includes('https://youtmd.com/downloads/SHA256SUMS.txt'), 'Public chec
 const release = JSON.parse(await readFile(resolve(root, 'release.json'), 'utf8'));
 check(release.product === 'Youtmd' && release.version === '1.1.6', 'Published product and version');
 check(!html.includes('1.1.1') && !JSON.stringify(release).includes('1.1.1'), 'Unpublished 1.1.1 is absent from public entries');
-check(html.includes('无需 FFmpeg') && html.includes('1–50 FPS') && html.includes('64 / 128 / 256 色'), 'Native GIF limits and controls are explicit');
-check(html.includes('分别由本机授权') && html.includes('均默认关闭') && html.includes('不删除来源、不覆盖同名文件'), 'Control and file paste permissions are independent and preserve sources');
-check(html.includes('240 FPS 明确拒绝') && html.includes('120 / 144 / 165 FPS') && html.includes('不承诺 240 FPS 稳定运行'), 'High FPS validation limits are preserved');
-check(html.includes('share_data') && html.includes('七语') && html.includes('焦点缩放'), 'Release functionality and default share directory are described');
-check(html.includes('Canvas') && html.includes('失焦反控保持') && html.includes('上传不设固定文件大小上限'), '1.1.6 Canvas, control persistence and upload progress described');
-check(html.includes('Canvas') && html.includes('失焦反控保持') && html.includes('上传不设固定文件大小上限'), '1.1.6 Canvas, control persistence and upload progress described');
-check(html.includes('内置 SRS，可离线直播') && !html.includes('不预装 ORT、SRS') && !html.includes('直播需另行准备'), 'Lightweight package includes offline live streaming components');
-check(html.includes('直播访问密钥可留空') && html.includes('只有手动点击“随机生成”'), 'Empty live key is preserved and random generation is manual');
-check(html.includes('录屏刷新不再抢走输入焦点') && html.includes('设置窗口可独立收起'), 'Recording focus and independent settings behavior described');
-check(html.includes('均显示成功或失败提示') && html.includes('提示不抢焦点，截图复制失败时保留编辑状态'), 'Copy feedback and failure preservation described');
+check(html.includes('分别由本机授权') && html.includes('均默认关闭') && html.includes('不删除来源、不覆盖同名文件'), 'Control and file paste permissions remain explicit');
 check(release.source.branch === 'dev' && /^[a-f0-9]{40}$/.test(release.source.commit), 'Auditable software source commit on dev');
 check(release.packages.length === 2 && release.defaultDownload === release.packages[0].url, 'Exactly two packages and lightweight default');
 check(release.components?.length === 1, 'Native OCR models component published separately');
@@ -60,3 +51,9 @@ for (const [text, background] of [['242d43','ffffff'],['ffffff','3264e9'],['606b
   check((values[0] + .05) / (values[1] + .05) >= 4.5, `Normal text contrast ${text}/${background}`);
 }
 console.log(`PASS ${checks} static integrity checks`);
+
+const downloadSupport = html.match(/<div class="download-support">([\s\S]*?)<\/div>/)?.[1] || '';
+check(downloadSupport.includes('完整解压') && !/修复|透明度|失焦|Canvas|花屏|已知问题/.test(downloadSupport), 'Download copy stays focused on installation');
+check(html.includes('截图说重点，<span>录屏讲明白。') && html.includes('常用的桌面工具，一个就够'), 'Hero communicates concrete user value');
+check(!/Lazarus|Free Pascal|WebView2|Electron|INT8|FP32|UPX|Canvas|FFmpeg|ORT|240 FPS/.test(html), 'Homepage omits engineering and test reports');
+check(html.includes('当前录制画面，不采集声音') && html.includes('Media Feature Pack'), 'Usage requirements remain available');
