@@ -14,7 +14,6 @@ check(!html.includes('releases/latest/download'), 'No fabricated download');
 check(!/尚未发布|查看发布状态|dev 测试|处于 dev/.test(html), 'Superseded development-only marketing removed');
 check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.1.6-windows-x64.zip'), 'Versioned lightweight package link');
 check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.1.6-windows-x64-ocr.zip'), 'Versioned OCR package link');
-check(html.includes('https://youtmd.com/downloads/SHA256SUMS.txt'), 'Public checksum file link');
 const release = JSON.parse(await readFile(resolve(root, 'release.json'), 'utf8'));
 check(release.product === 'Youtmd' && release.version === '1.1.6', 'Published product and version');
 check(!html.includes('1.1.1') && !JSON.stringify(release).includes('1.1.1'), 'Unpublished 1.1.1 is absent from public entries');
@@ -30,7 +29,6 @@ for (const pkg of release.packages) {
   check(Number.isSafeInteger(pkg.bytes) && pkg.bytes > 1000000, `Real package byte size: ${pkg.variant}`);
   check(/^[a-f0-9]{64}$/.test(pkg.sha256), `Valid package SHA-256: ${pkg.variant}`);
   check(pkg.url === `https://youtmd.com/downloads/${pkg.filename}` && html.includes(pkg.url), `Manifest and page URL agree: ${pkg.variant}`);
-  check(html.includes(`<code>${pkg.sha256}</code>`) && html.includes(`${pkg.bytes.toLocaleString('en-US')} 字节`), `Visible exact checksum and byte size: ${pkg.variant}`);
 }
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 check(new Set(ids).size === ids.length, 'Unique element IDs');
@@ -53,7 +51,7 @@ for (const [text, background] of [['242d43','ffffff'],['ffffff','3264e9'],['606b
 console.log(`PASS ${checks} static integrity checks`);
 
 const downloadSupport = html.match(/<div class="download-support">([\s\S]*?)<\/div>/)?.[1] || '';
-check(downloadSupport.includes('完整解压') && !/修复|透明度|失焦|Canvas|花屏|已知问题/.test(downloadSupport), 'Download copy stays focused on installation');
 check(html.includes('截图说重点，<span>录屏讲明白。') && html.includes('常用的桌面工具，一个就够'), 'Hero communicates concrete user value');
 check(!/Lazarus|Free Pascal|WebView2|Electron|INT8|FP32|UPX|Canvas|FFmpeg|ORT|240 FPS/.test(html), 'Homepage omits engineering and test reports');
 check(html.includes('当前录制画面，不采集声音') && html.includes('Media Feature Pack'), 'Usage requirements remain available');
+check(!/package-sha|download-filename|download-support/.test(html) && !html.includes(' 字节'), 'Download cards omit technical clutter');
