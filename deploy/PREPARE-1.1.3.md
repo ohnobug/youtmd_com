@@ -1,6 +1,6 @@
 # 1.1.3 修复版准备 · 2026-12-09
 
-本阶段仅准备说明和私有 staging，**生产仍为已验证的 1.1.2**。没有切换首页、release.json、容器或任何公开下载；最终软件产物、精确元数据与上线 GO 均等待主任务。1.1.1 仍从未公开，全部历史文件保持原样。
+本阶段仅准备说明和私有 staging，**生产仍为已验证的 1.1.2**。没有切换首页、release.json、容器或任何公开下载；最终软件产物已收到并核验，网站元数据已更新；实际 F1 确认和最终上线 GO 仍等待主任务。1.1.1 仍从未公开，全部历史文件保持原样。
 
 ## 可恢复基线
 
@@ -11,30 +11,32 @@
 - 生产镜像：`caddy@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0`。
 - 容器：`2d4a2075a9bd90ff99bdc9990a0bd43cb9c7b847b2af5290801f68741ba8917b`，running / healthy，重启 0。
 - 本轮生产快照：`/opt/youtmd/operations/20261209-before-1.1.3/`，包括 .env、Compose / Caddy、release.json、十二行校验清单、官网及其它三个容器的安全状态字段。
-- 私有 staging：`/opt/youtmd/operations/20261209-1.1.3-staging/`，权限 0700，不在 Caddy 挂载目录内。此阶段尚未收到正式 ZIP，不上传旧版或中间候选包。
+- 私有 staging：`/opt/youtmd/operations/20261209-1.1.3-staging/`，权限 0700，不在 Caddy 挂载目录内。三份最终 ZIP 已按清单上传并核验；不使用此前中间候选包。
 
 ## 准备采用的用户文案
 
-发布摘要：**1.1.3 修复 F1 截图预览的透明度误判，避免刚按下截图快捷键时出现全黑或花屏；轻量版现已内置 SRS，完整解压即可离线使用直播，OCR 仍可按需联网安装。**
+发布摘要：**1.1.3 修复 F1 截图预览的透明度误判，避免刚按下截图快捷键时出现全黑或花屏；轻量版现已内置 SRS，完整解压即可离线使用直播，OCR 仍可按需联网安装。直播访问密钥可留空，仅手动点击“随机生成”才生成，开播、预览、复制和重启不会自动生成。**
 
 不做设计改版，保留现有六组真实截图与蓝紫风格。原生 GIF、贴图焦点缩放、浏览器反控 / 文件粘贴独立授权、七语提示与其它既有功能继续保留。实现中的 BitBlt / 像素高位细节不放入大众下载流程。
 
-收到最终产物后需同步以下位置：
+已按最终清单同步以下位置（仅本地 / 私有 staging，未部署）：
 
 - `dist/index.html`：默认 / 底部下载入口、版本号、两卡字节数 / MiB / SHA、发布摘要、轻量版和组件 FAQ；替换“轻量版不含 SRS / 直播另备组件”的旧说明，明确两包均含 SRS、仅 OCR 为轻量版按需安装。
 - `dist/release.json`：1.1.3、实际日期、软件 source.commit、两包及模型组件的文件名 / bytes / SHA / URL。
 - `package.json` / lock、`tools/check.mjs`、`tests/browser.mjs`：版本一致，保留原验证范围，增加轻量版内置直播组件文案约束。
 - README 下载表与说明：同最终清单；当前正式部署记录在实际上线后才归档和更新。
 
-以下为预定文件名，**不是当前公开下载**。字节数、SHA 和软件源提交待最终清单，不使用近似大小或复制 1.1.2 的值：
+以下正式资产已完成本地与服务器 bytes / SHA 核验，**仍不是公开下载**。软件 source commit 为 `ffde1c1c5d69f2c953c95292dcdbd08502ee9d7d`，manifest 提交 `142bd384f7e8a162cac34afce2b8a5d63b14b903`：
 
 | 文件名 | bytes | SHA-256 |
 | --- | --- | --- |
-| `youtmd-tool-1.1.3-windows-x64.zip` | 待定 | 待定 |
-| `youtmd-tool-1.1.3-windows-x64-ocr.zip` | 待定 | 待定 |
-| `ocr-int8-models-1.1.3.zip` | 待定 | 待定 |
+| `youtmd-tool-1.1.3-windows-x64.zip` | 10,668,328 | `94c16e956be2adb8e318b55a506fc77307c5a85dfa5ebe0784b2a088c9b20234` |
+| `youtmd-tool-1.1.3-windows-x64-ocr.zip` | 23,878,758 | `f50525d1fc8c08bda982e9770d35d38a78604558e2e9807f4df76ef5a3f09f39` |
+| `ocr-int8-models-1.1.3.zip` | 3,755,499 | `43b51136236960f7a2da59f3cc93bab3d61916b48bb62daed418641ed5296857` |
 
-最终三资产先以 `.uploading` 上传私有 staging，核对实际 bytes / SHA 与应用 manifest 后才准备公开。本阶段 dist 保持 1.1.2 的真实且自洽元数据，不生成带旧 SHA 的伪 1.1.3 清单。公开发布还需要主任务明确 GO。
+三资产以 `.uploading` 上传私有 staging，已核对实际 bytes / SHA 与应用 manifest 一致；三行 SHA256SUMS-1.1.3.txt 与 expected-final.json 已暂存。本地 dist 已准备准确 1.1.3 版本 / 日期 / source / bytes / SHA，未修改生产挂载。公开发布还需要主任务明确 GO。
+
+最小检查：112 项静态检查、30 项聚焦 Edge 检查通过（320 / 1440px，默认入口、两包精确大小 / SHA、轻量 SRS、F1 修复、空密钥及手动随机文案、无横向溢出和 JS 错误）。320px 下载卡目检通过。本次沿用原交互和样式，没有重复整套设计检查；自有预览 / 浏览器已关闭。服务器 .env / Compose / Caddy / 聚合 SHA 与快照哈希完全相同，其它三个容器 ID / image / status / startedAt 不变；公网 release.json 仍 1.1.2，旧十二资产均保持原样。
 
 ## 精确恢复目标：已验证的 1.1.2
 
