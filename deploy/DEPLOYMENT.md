@@ -42,7 +42,7 @@
 
 证据：本地 artifacts/live-verification-1.1.3.json、artifacts/final-redirect-checksums-1.1.3.json；服务器 operations/release-1.1.3-d538069.*。其中 .https-stream.json 记录三完整流 SHA，.all-assets-verified.txt 记录十五资产磁盘 SHA，.preserved-files-verified.txt 记录所有旧资产 / 独立校验文件保留检查。
 
-GitHub Release 由主任务在官网验证后推具体应用 v1.1.3 tag 触发 Actions；主任务已收到三完整 HTTPS SHA 与外部探针通过的明确 GO。本任务不推应用 tag，GitHub 工作流结果由主任务另行验收。
+主任务已在官网验证后推送应用 v1.1.3，成功公开 [GitHub Release v1.1.3](https://github.com/ohnobug/youtmd_tool/releases/tag/v1.1.3)。公开 API 核验它是 latest、非 draft / prerelease；exact tag 指向 `f2b379727ad4b561d63350cb292f8e183ff4253d`，三 ZIP 的 size / digest 与最终 manifest 逐项一致，四附件包含 SHA256SUMS。[Windows 发布工作流 48239591248](https://github.com/ohnobug/youtmd_tool/actions/runs/48239591248) / job 148083082608 成功。主任务从用户电脑另行验证官网 release.json 为 1.1.3、三包 HEAD200 / 精确长度及 Range206 通过。本任务没有自行推送应用 tag。
 
 ## Git 检查点
 
