@@ -12,17 +12,17 @@ check(!/OffWorkCountdown|妮挺萌嗒|办工具王/.test(html), 'Current brand a
 check(!/<script[^>]+src="https?:/.test(html) && !/<link[^>]+rel="stylesheet"[^>]+href="https?:/.test(html), 'No external script, font or stylesheet');
 check(!html.includes('releases/latest/download'), 'No fabricated download');
 check(!/尚未发布|查看发布状态|dev 测试|处于 dev/.test(html), 'Superseded development-only marketing removed');
-check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.1.6-windows-x64.zip'), 'Versioned lightweight package link');
-check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.1.6-windows-x64-ocr.zip'), 'Versioned OCR package link');
+check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.1.7-windows-x64.zip'), 'Versioned lightweight package link');
+check(html.includes('https://youtmd.com/downloads/youtmd-tool-1.1.7-windows-x64-ocr.zip'), 'Versioned OCR package link');
 const release = JSON.parse(await readFile(resolve(root, 'release.json'), 'utf8'));
-check(release.product === 'Youtmd' && release.version === '1.1.6', 'Published product and version');
+check(release.product === 'Youtmd' && release.version === '1.1.7', 'Published product and version');
 check(!html.includes('1.1.1') && !JSON.stringify(release).includes('1.1.1'), 'Unpublished 1.1.1 is absent from public entries');
 check(html.includes('分别由本机授权') && html.includes('均默认关闭') && html.includes('不删除来源、不覆盖同名文件'), 'Control and file paste permissions remain explicit');
 check(release.source.branch === 'dev' && /^[a-f0-9]{40}$/.test(release.source.commit), 'Auditable software source commit on dev');
 check(release.packages.length === 2 && release.defaultDownload === release.packages[0].url, 'Exactly two packages and lightweight default');
 check(release.components?.length === 1, 'Native OCR models component published separately');
 for (const component of release.components || []) {
-  check(component.url === `https://youtmd.com/downloads/${component.filename}` && component.filename === 'ocr-int8-models-1.1.6.zip', 'Installer model URL fixed to verified component');
+  check(component.url === `https://youtmd.com/downloads/${component.filename}` && component.filename === 'ocr-int8-models-1.1.7.zip', 'Installer model URL fixed to verified component');
   check(Number.isSafeInteger(component.bytes) && component.bytes > 0 && /^[a-f0-9]{64}$/.test(component.sha256), 'Actual component bytes and SHA-256 required');
 }
 for (const pkg of release.packages) {
@@ -48,10 +48,11 @@ for (const [text, background] of [['242d43','ffffff'],['ffffff','3264e9'],['606b
   const values = [luminance(text), luminance(background)].sort((a,b) => b-a);
   check((values[0] + .05) / (values[1] + .05) >= 4.5, `Normal text contrast ${text}/${background}`);
 }
-console.log(`PASS ${checks} static integrity checks`);
 
 const downloadSupport = html.match(/<div class="download-support">([\s\S]*?)<\/div>/)?.[1] || '';
 check(html.includes('截图说重点，<span>录屏讲明白。') && html.includes('常用的桌面工具，一个就够'), 'Hero communicates concrete user value');
 check(!/Lazarus|Free Pascal|WebView2|Electron|INT8|FP32|UPX|Canvas|FFmpeg|ORT|240 FPS/.test(html), 'Homepage omits engineering and test reports');
-check(html.includes('当前录制画面，不采集声音') && html.includes('Media Feature Pack'), 'Usage requirements remain available');
+check(html.includes('系统声音、麦克风或同时录制，由你选择。') && html.includes('默认无声') && html.includes('当前直播画面，不采集声音。') && html.includes('Media Feature Pack'), 'Recording sound choices and live requirements remain accurate');
 check(!/package-sha|download-filename|download-support/.test(html) && !html.includes(' 字节'), 'Download cards omit technical clutter');
+
+console.log(`PASS ${checks} static integrity checks`);

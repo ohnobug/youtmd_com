@@ -1,6 +1,6 @@
 {
   "product": "Youtmd",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "releaseDate": "2026-12-09",
   "platform": "windows",
   "architecture": "x64",
@@ -9,33 +9,33 @@
   "source": {
     "repository": "https://github.com/ohnobug/youtmd_tool",
     "branch": "dev",
-    "commit": "440a67fe0bf5636829806d634f315d2254744a2b"
+    "commit": "52c1bdcce53a9805333ebbdbd53f3b16aea1146f"
   },
-  "defaultDownload": "https://youtmd.com/downloads/youtmd-tool-1.1.6-windows-x64.zip",
+  "defaultDownload": "https://youtmd.com/downloads/youtmd-tool-1.1.7-windows-x64.zip",
   "checksums": "https://youtmd.com/downloads/SHA256SUMS.txt",
   "packages": [
     {
       "variant": "lite",
-      "filename": "youtmd-tool-1.1.6-windows-x64.zip",
-      "bytes": 12117497,
-      "sha256": "58cb5ab9099706272a5f9237757ef022bc880aa68f7ba2b64328ec7adba78da4",
+      "filename": "youtmd-tool-1.1.7-windows-x64.zip",
+      "bytes": 12134286,
+      "sha256": "baaaa77c83b3d47f1a2e5e3e18999279a228052944b6c5281813713470b08231",
       "ocrIncluded": false,
-      "url": "https://youtmd.com/downloads/youtmd-tool-1.1.6-windows-x64.zip"
+      "url": "https://youtmd.com/downloads/youtmd-tool-1.1.7-windows-x64.zip"
     },
     {
       "variant": "ocr",
-      "filename": "youtmd-tool-1.1.6-windows-x64-ocr.zip",
-      "bytes": 25327933,
-      "sha256": "ae00b01059561a0cb3e46437d3f2e9799cdd4465187fe0a0e6aac01a2b461740",
+      "filename": "youtmd-tool-1.1.7-windows-x64-ocr.zip",
+      "bytes": 25344722,
+      "sha256": "811b14e89cc5bbc5b98403ed8f85976a4aa7520bb68c148d476eaccccfc05a92",
       "ocrIncluded": true,
-      "url": "https://youtmd.com/downloads/youtmd-tool-1.1.6-windows-x64-ocr.zip"
+      "url": "https://youtmd.com/downloads/youtmd-tool-1.1.7-windows-x64-ocr.zip"
     }
   ],
   "components": [
     {
       "id": "ocr-int8-models",
-      "filename": "ocr-int8-models-1.1.6.zip",
-      "url": "https://youtmd.com/downloads/ocr-int8-models-1.1.6.zip",
+      "filename": "ocr-int8-models-1.1.7.zip",
+      "url": "https://youtmd.com/downloads/ocr-int8-models-1.1.7.zip",
       "bytes": 3755499,
       "sha256": "43b51136236960f7a2da59f3cc93bab3d61916b48bb62daed418641ed5296857"
     }
