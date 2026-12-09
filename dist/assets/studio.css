@@ -11,3 +11,5 @@
 @media(max-width:40em){.download-grid{grid-template-columns:1fr}.download-card{padding:1.4rem}.download-card-heading{gap:.5rem;flex-wrap:nowrap}.download-card h3{font-size:1.2rem}.download-badge{font-size:.625rem}.download-card>p:not(.package-sha):not(.download-filename){min-height:0;font-size:1rem}.download-card dl{font-size:.75rem}.download-card dl>div{gap:.6rem}.download-card dd{max-width:75%}.download-support{display:block}.download-support .inline-link{margin-top:.4rem}.download-filename{font-size:.625rem}.package-sha code{font-size:.625rem}}
 .skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap}
 .brand-domain{letter-spacing:.03em;font-size:.66rem;white-space:nowrap}
+
+.brand-lockup{display:flex;flex-direction:column;align-items:flex-start}.brand img.brand-wordmark{width:132px;height:44px;box-shadow:none;object-fit:contain}.brand-lockup .brand-domain{margin-top:0}
